@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="primary">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>01 · Staggered hero entrance</title>
+
+    <script>
+      {
+        document.documentElement.classList.add("js");
+        const storedTheme = localStorage.getItem("theme");
+
+        if (storedTheme) {
+          document.documentElement.dataset.mode = storedTheme;
+        }
+
+        const darkMode = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+      }
+    </script>
+    <link rel="stylesheet" href="../themes/tokens.base.css" />
+    <link rel="stylesheet" href="../themes/tokens.primary.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header grid-12 reveal">
+      <a href="#" class="site-header__brand">Sketchbook <sup>24</sup></a>
+      <nav class="site-header__nav">
+        <ul class="site-header__links">
+          <li>
+            <a href="#" class="site-header__link">Work</a>
+          </li>
+          <li>
+            <a href="#" class="site-header__link">Process</a>
+          </li>
+          <li>
+            <a href="#" class="site-header__link">About</a>
+          </li>
+          <li>
+            <a href="#" class="site-header__link">Contact</a>
+          </li>
+        </ul>
+      </nav>
+      <button class="site-header__theme" aria-pressed="false">
+        <span class="site-header__dot"></span
+        ><span class="site-header__theme-label">dark</span>
+      </button>
+    </header>
+    <main>
+      <section class="hero grid-12">
+        <figure class="hero__media reveal">
+          <img
+            src="../assets/julian-scholl-Y1c2UNUEzmI-unsplash.jpg"
+            alt="a black and white photo of a building"
+            class="hero__image"
+          />
+          <figcaption class="hero__caption">
+            (01) Staggered hero entrance
+          </figcaption>
+        </figure>
+        <h1 class="hero__title">
+          <span class="hero__title-line">
+            <span class="hero__title-inner reveal reveal--mask">Motion</span>
+          </span>
+          <span class="hero__title-line">
+            <span class="hero__title-inner reveal reveal--mask">Studies</span>
+          </span>
+        </h1>
+        <p class="hero__lede reveal">
+          Daily rebuilds of studio-site effects in HTML, CSS and vanilla
+          JavaScript.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
