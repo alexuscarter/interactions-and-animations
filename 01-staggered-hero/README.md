@@ -1,6 +1,6 @@
 # 01 · Staggered hero entrance
 
-**Reference:** <!-- link or screenshot of the effect you rebuilt -->
+![Staggered hero entrance with masked headline reveal](./preview.gif)
 
 **What it teaches:** promises, `async/await`, a `sleep()` helper, delays set from JavaScript.
 
