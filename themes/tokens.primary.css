@@ -1,0 +1,253 @@
+/* Theme: Primary
+   White ground, near-black text, thin light borders, soft low shadows.
+   Every hue is a family of FIVE tones, light to deep, so a piece can be
+   monochrome: its background, border, icon and text all come from one hue.
+     tint  (lightest)  backgrounds
+     line              borders, dividers, light fills
+     solid             icons, dots, borders, large display type
+     ink               text on tint or white
+     deep  (darkest)   backgrounds for the inverse pair (see below)
+   Contrast, checked per family:
+     - ink on tint and on white: WCAG AA (4.5:1) in every family.
+     - on a deep background: tint and line pass AA in every family.
+       solid passes AA on red, teal, amber, yellow, cyan, green and gray;
+       on violet, blue, orange, purple and pink it is 3.6 to 4.3:1, so use it for
+       large (24px+) or bold (19px+) text and graphics only.
+   Solids are for icons, dots and borders, never for small text on white.
+   Use: link tokens.base.css, then this file, and set <html data-theme="primary">.
+
+   Palette added from the reference image: yellow solid #f6da0e, blue solid
+   #488aff, blue line #a3cff7, purple line #efbaf5, orange solid #ff5926,
+   green deep #024b00. Pink (new) comes from the Pantone Pink Glo swatches:
+   line #ff98d0, solid #fb008b, tint #ffcdea. Neutrals are unchanged.
+
+   Naming note: the family that was called "rose" (#d946ef, line #efbaf5) was
+   renamed to "purple" everywhere in this file: the --tone-purple-* variables
+   and data-tone="purple". The red-pink family is "red" and the hot pink is
+   "pink". There is no "rose" or "fuchsia" family any more. */
+[data-theme="primary"] {
+  color-scheme: light;
+
+  /* --font-sans: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif; */
+  --font-sans: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --weight-semibold: 600; /* headings */
+
+  /* Shared names (every theme sets these) */
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #fafafb; /* table heads, page bands */
+  --color-surface-sunk: #f4f4f6; /* wells, hover */
+  --color-ink: #18181b;
+  --color-ink-muted: #6b6b76; /* 5.3:1 on white */
+  --color-line: #ececf0; /* dividers, card borders */
+  --color-line-strong: #8f8f9b; /* input borders: 3.2:1 on white */
+
+  --color-accent: var(--tone-violet-solid);
+  --color-accent-ink: var(--tone-violet-ink);
+  --color-primary: #7c3aed;
+  --color-on-primary: #ffffff; /* 5.7:1 on primary */
+  --color-focus: #7c3aed;
+
+  /* Tone families: tint · line · solid · ink · deep */
+  --tone-violet-tint: #f3efff;
+  --tone-violet-line: #c9b8ff;
+  --tone-violet-solid: #8b5cf6;
+  --tone-violet-ink: #6d28d9;
+  --tone-violet-deep: #2e1065;
+
+  --tone-blue-tint: #eaf2ff;
+  --tone-blue-line: #a3cff7;
+  --tone-blue-solid: #488aff;
+  --tone-blue-ink: #1d4ed8;
+  --tone-blue-deep: #0b2a6f;
+
+  --tone-orange-tint: #fff3e8;
+  --tone-orange-line: #ffcf9f;
+  --tone-orange-solid: #ff5926;
+  --tone-orange-ink: #c2410c;
+  --tone-orange-deep: #5c1a06;
+
+  --tone-red-tint: #ffeef0;
+  --tone-red-line: #ffc2c9;
+  --tone-red-solid: #f43f5e;
+  --tone-red-ink: #be123c;
+  --tone-red-deep: #45001a;
+
+  --tone-pink-tint: #ffcdea;
+  --tone-pink-line: #ff98d0;
+  --tone-pink-solid: #fb008b;
+  --tone-pink-ink: #a30060;
+  --tone-pink-deep: #4d0027;
+
+  --tone-teal-tint: #e6f7f3;
+  --tone-teal-line: #a7e3d4;
+  --tone-teal-solid: #14b8a6;
+  --tone-teal-ink: #0f766e;
+  --tone-teal-deep: #043b37;
+
+  --tone-purple-tint: #fcefff;
+  --tone-purple-line: #efbaf5;
+  --tone-purple-solid: #d946ef;
+  --tone-purple-ink: #a21caf;
+  --tone-purple-deep: #4a044e;
+
+  --tone-amber-tint: #fdf5e3;
+  --tone-amber-line: #f3d89a;
+  --tone-amber-solid: #d4a017;
+  --tone-amber-ink: #a16207;
+  --tone-amber-deep: #4a2203;
+
+  --tone-yellow-tint: #fffbd9;
+  --tone-yellow-line: #faea7a;
+  --tone-yellow-solid: #f6da0e;
+  --tone-yellow-ink: #6b5300;
+  --tone-yellow-deep: #3a2f00;
+
+  --tone-cyan-tint: #e6f7fb;
+  --tone-cyan-line: #a5e1ee;
+  --tone-cyan-solid: #06b6d4;
+  --tone-cyan-ink: #0e7490;
+  --tone-cyan-deep: #083344;
+
+  --tone-green-tint: #eaf8ee;
+  --tone-green-line: #b4e5c2;
+  --tone-green-solid: #22c55e;
+  --tone-green-ink: #15803d;
+  --tone-green-deep: #024b00;
+
+  --tone-gray-tint: #f4f4f5;
+  --tone-gray-line: #e4e4e7;
+  --tone-gray-solid: #a1a1aa;
+  --tone-gray-ink: #52525b;
+  --tone-gray-deep: #27272a;
+
+  /* Meaning, mapped onto families */
+  --color-success: var(--tone-green-ink);
+  --color-warning: var(--tone-amber-ink);
+  --color-danger: var(--tone-red-ink);
+  --color-info: var(--tone-blue-ink);
+
+  /* Shapes */
+  --radius-card: 16px;
+  --radius-row: 10px; /* pills, table rows */
+  --radius-control: 10px; /* buttons, inputs */
+  --radius-tag: 6px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --border-width-strong: 2px; /* outlined pills, focus ring */
+  --border-default: var(--border-width) solid var(--color-line);
+
+  /* Shadows: low and soft, for hover and floating layers */
+  --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.05);
+  --shadow-md: 0 8px 24px rgb(24 24 27 / 0.08), 0 2px 6px rgb(24 24 27 / 0.04);
+}
+
+/* Tone hooks: put data-tone="green" (or any family) on an element, then style
+   it with --t-tint, --t-line, --t-solid, --t-ink and --t-deep. One rule then
+   works for every colour. Monochrome pairs:
+     light: background var(--t-tint),  text var(--t-ink)
+     hover: background var(--t-ink),   text var(--t-tint)
+     dark:  background var(--t-deep),  text var(--t-tint) or var(--t-line)
+     poster: background var(--t-deep), display text var(--t-solid), like the
+             red Festival de Lima poster (large type only on violet, blue,
+             orange, purple and pink; see the contrast notes above). */
+[data-theme="primary"] [data-tone="violet"] {
+  --t-tint: var(--tone-violet-tint);
+  --t-line: var(--tone-violet-line);
+  --t-solid: var(--tone-violet-solid);
+  --t-ink: var(--tone-violet-ink);
+  --t-deep: var(--tone-violet-deep);
+}
+[data-theme="primary"] [data-tone="blue"] {
+  --t-tint: var(--tone-blue-tint);
+  --t-line: var(--tone-blue-line);
+  --t-solid: var(--tone-blue-solid);
+  --t-ink: var(--tone-blue-ink);
+  --t-deep: var(--tone-blue-deep);
+}
+[data-theme="primary"] [data-tone="orange"] {
+  --t-tint: var(--tone-orange-tint);
+  --t-line: var(--tone-orange-line);
+  --t-solid: var(--tone-orange-solid);
+  --t-ink: var(--tone-orange-ink);
+  --t-deep: var(--tone-orange-deep);
+}
+[data-theme="primary"] [data-tone="red"] {
+  --t-tint: var(--tone-red-tint);
+  --t-line: var(--tone-red-line);
+  --t-solid: var(--tone-red-solid);
+  --t-ink: var(--tone-red-ink);
+  --t-deep: var(--tone-red-deep);
+}
+[data-theme="primary"] [data-tone="teal"] {
+  --t-tint: var(--tone-teal-tint);
+  --t-line: var(--tone-teal-line);
+  --t-solid: var(--tone-teal-solid);
+  --t-ink: var(--tone-teal-ink);
+  --t-deep: var(--tone-teal-deep);
+}
+[data-theme="primary"] [data-tone="pink"] {
+  --t-tint: var(--tone-pink-tint);
+  --t-line: var(--tone-pink-line);
+  --t-solid: var(--tone-pink-solid);
+  --t-ink: var(--tone-pink-ink);
+  --t-deep: var(--tone-pink-deep);
+}
+[data-theme="primary"] [data-tone="purple"] {
+  --t-tint: var(--tone-purple-tint);
+  --t-line: var(--tone-purple-line);
+  --t-solid: var(--tone-purple-solid);
+  --t-ink: var(--tone-purple-ink);
+  --t-deep: var(--tone-purple-deep);
+}
+[data-theme="primary"] [data-tone="amber"] {
+  --t-tint: var(--tone-amber-tint);
+  --t-line: var(--tone-amber-line);
+  --t-solid: var(--tone-amber-solid);
+  --t-ink: var(--tone-amber-ink);
+  --t-deep: var(--tone-amber-deep);
+}
+[data-theme="primary"] [data-tone="yellow"] {
+  --t-tint: var(--tone-yellow-tint);
+  --t-line: var(--tone-yellow-line);
+  --t-solid: var(--tone-yellow-solid);
+  --t-ink: var(--tone-yellow-ink);
+  --t-deep: var(--tone-yellow-deep);
+}
+[data-theme="primary"] [data-tone="cyan"] {
+  --t-tint: var(--tone-cyan-tint);
+  --t-line: var(--tone-cyan-line);
+  --t-solid: var(--tone-cyan-solid);
+  --t-ink: var(--tone-cyan-ink);
+  --t-deep: var(--tone-cyan-deep);
+}
+[data-theme="primary"] [data-tone="green"] {
+  --t-tint: var(--tone-green-tint);
+  --t-line: var(--tone-green-line);
+  --t-solid: var(--tone-green-solid);
+  --t-ink: var(--tone-green-ink);
+  --t-deep: var(--tone-green-deep);
+}
+[data-theme="primary"] [data-tone="gray"] {
+  --t-tint: var(--tone-gray-tint);
+  --t-line: var(--tone-gray-line);
+  --t-solid: var(--tone-gray-solid);
+  --t-ink: var(--tone-gray-ink);
+  --t-deep: var(--tone-gray-deep);
+}
+
+/* Dark mode: set <html data-mode="dark"> alongside data-theme="primary".
+   Only the shared names change; components keep using the same tokens. */
+[data-theme="primary"][data-mode="dark"] {
+  color-scheme: dark;
+
+  --color-canvas: #111113;
+  --color-surface: #18181b;
+  --color-surface-alt: #1c1c20; /* table heads, page bands */
+  --color-surface-sunk: #222227; /* wells, hover: lighter in dark mode */
+  --color-ink: #ededf0; /* 16:1 on canvas */
+  --color-ink-muted: #a1a1aa; /* 7.4:1 on canvas */
+  --color-line: #2a2a30; /* dividers, card borders */
+  --color-line-strong: #6b6b76; /* input borders: 3.6:1 on canvas */
+}
