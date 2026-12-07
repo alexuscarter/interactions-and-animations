@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-theme="primary">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>03 ·Case Study Transition</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../themes/tokens.base.css" />
+    <link rel="stylesheet" href="../themes/tokens.primary.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="header grid-column-12">
+      <a href="index.html" class="header__brand">Pomelo</a>
+      <span class="header__location">Based in Lisbon</span>
+
+      <ul class="header__nav-links">
+        <li>
+          <a href="#" class="header__nav-link">Work</a>
+        </li>
+        <li>
+          <a href="#" class="header__nav-link">Studio</a>
+        </li>
+        <li>
+          <a href="#" class="header__nav-link">Contact</a>
+        </li>
+      </ul>
+    </header>
+    <main>
+      <section class="gallery">
+        <div class="gallery__header grid-column-12">
+          <h1 class="gallery__heading">Selected Work</h1>
+          <span class="gallery__number">(06) </span>
+        </div>
+        <div class="gallery__grid grid-column-12">
+          <a
+            href="#"
+            class="gallery__item"
+            data-client="Atelier Moro"
+            data-year="2025"
+            data-role="Art direction, Photography"
+            data-intro="A new identity for an architecture practice that only works in concrete. We photographed their buildings from below, then built a type system from the angles of the facades."
+          >
+            <img
+              src="../assets/architecture.jpg"
+              alt="Looking up at the angled concrete facade of a tall building"
+              class="gallery__image"
+            />
+            <div class="gallery__description">
+              <p class="gallery__title">Concrete Lines</p>
+              <p class="gallery__label">Identity, Photography</p>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="gallery__item"
+            data-client="Maison Vale"
+            data-year="2026"
+            data-role="Art direction, Casting"
+            data-intro="A twelve-page editorial for Maison Vale’s tailoring line. Soft office pastels against hard grey suiting, shot close and cropped tight so the fabric does the talking."
+          >
+            <img
+              src="../assets/editorial2.jpg"
+              alt="Model in a grey blazer, pink shirt and black turtleneck"
+              class="gallery__image"
+            />
+            <div class="gallery__description">
+              <p class="gallery__title">Fashion Files</p>
+              <p class="gallery__label">Editorial, Styling</p>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="gallery__item"
+            data-client="Halcyon Records"
+            data-year="2026"
+            data-role="Concept, Photography"
+            data-intro="A launch campaign for Halcyon’s autumn releases, shot against one cracked red wall in Lisbon. The colour became the identity, running across every poster, sleeve and screen."
+          >
+            <img
+              src="../assets/photo-2.jpg"
+              alt="Woman in a white top stretching against a cracked red wall"
+              class="gallery__image"
+            />
+            <div class="gallery__description">
+              <p class="gallery__title">Red Room</p>
+              <p class="gallery__label">Campaign, Art Direction</p>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="gallery__item"
+            data-client="Studio Halden"
+            data-year="2026"
+            data-role="Packaging, Photography"
+            data-intro="A fragrance bottle designed to look weightless. Clear glass, a heavy black cap and photography that lets the object float on a plain, pale ground."
+          >
+            <img
+              src="../assets/product.jpg"
+              alt="Clear glass perfume bottle with a black cap"
+              class="gallery__image"
+            />
+            <div class="gallery__description">
+              <p class="gallery__title">Halden No. 3</p>
+              <p class="gallery__label">Packaging, Product</p>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="gallery__item"
+            data-client="Lume Cosmetics"
+            data-year="2025"
+            data-role="Concept, Retouching"
+            data-intro="A macro campaign for Lume’s metallic eyeshadow range. Every shot is a single eye in warm evening light, retouched by hand to keep the skin texture real."
+          >
+            <img
+              src="../assets/photo-eye.jpg"
+              alt="Close-up of an eye with copper eyeshadow"
+              class="gallery__image"
+            />
+            <div class="gallery__description">
+              <p class="gallery__title">Copper Hour</p>
+              <p class="gallery__label">Beauty Campaign, Retouching</p>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="gallery__item"
+            data-client="Wax &amp; Wane"
+            data-year="2024"
+            data-role="Identity, Signage"
+            data-intro="A brand for a neighbourhood record shop. Hand-sorted crates, a stamp-based logo and price cards that customers started collecting."
+          >
+            <img
+              src="../assets/model5.jpg"
+              alt="Man in a green knit vest browsing shelves of records"
+              class="gallery__image"
+            />
+            <div class="gallery__description">
+              <p class="gallery__title">Deep Cuts</p>
+              <p class="gallery__label">Brand Identity, Print</p>
+            </div>
+          </a>
+        </div>
+      </section>
+      <section class="case-study" aria-label="Case study">
+        <button class="case-study__button" type="button">All Work</button>
+
+        <figure class="case-study__hero">
+          <img
+            src="../assets/editorial2.jpg"
+            alt="Model in a grey blazer, pink shirt and black turtleneck"
+            class="case-study__hero-image"
+          />
+        </figure>
+        <div class="case-study__wrapper grid-column-12">
+          <h2 class="case-study__heading">
+            <span class="case-study__line"><span>Fashion Files</span></span>
+            <span class="case-study__line case-study__line--muted"
+              ><span>for Maison Vale</span></span
+            >
+          </h2>
+
+          <div class="case-study__info-grid">
+            <div class="case-study__info">
+              <p class="case-study__label">Client</p>
+              <p class="case-study__client">For Maison Vale</p>
+            </div>
+            <div class="case-study__info">
+              <p class="case-study__label">Year</p>
+              <p class="case-study__year">2026</p>
+            </div>
+            <div class="case-study__info">
+              <p class="case-study__label">Services</p>
+              <p class="case-study__services">Editorial, Styling</p>
+            </div>
+            <div class="case-study__info">
+              <p class="case-study__label">Role</p>
+              <p class="case-study__role">Art direction, Casting</p>
+            </div>
+          </div>
+          <p class="case-study__intro">
+            A twelve-page editorial for Maison Vale's tailoring line. Soft
+            office pastels against hard grey suiting, shot close and cropped
+            tight so the fabric does the talking.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
