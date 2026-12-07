@@ -16,3 +16,8 @@ a {
   text-decoration: none;
   color: inherit;
 }
+
+.grid-column-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
