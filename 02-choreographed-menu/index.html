@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="primary">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>02 · Choreographed menu</title>
+
+    <link rel="stylesheet" href="../themes/tokens.base.css" />
+    <link rel="stylesheet" href="../themes/tokens.primary.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header grid-column-12">
+      <a href="#" class="site-header__brand">Pomelo® </a>
+      <span class="site-header__tagline">Based in Lisbon</span>
+      <button
+        class="site-header__menu-btn"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span class="site-header__menu-btn-dot"></span>
+        <span class="site-header__menu-text">Menu</span>
+      </button>
+    </header>
+    <nav class="curtain grid-column-12" id="site-menu" inert>
+      <ul class="curtain__links">
+        <li>
+          <a href="#" class="curtain__link">
+            <span class="curtain__link-inner">Work </span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="curtain__link">
+            <span class="curtain__link-inner">Studio </span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="curtain__link">
+            <span class="curtain__link-inner">Press</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="curtain__link">
+            <span class="curtain__link-inner">Contact</span>
+          </a>
+        </li>
+      </ul>
+      <div class="curtain__meta">
+        <span class="curtain__meta-item">hello@pomelo.studio</span>
+        <span class="curtain__meta-items">
+          <a href="#" class="curtain__meta-item"> Instagram</a>
+          <a href="#" class="curtain__meta-item"> Behance</a>
+          <a href="#" class="curtain__meta-item"> Are.na</a>
+        </span>
+        <span class="curtain__meta-item">Rua das Flores 28, Lisbon </span>
+      </div>
+    </nav>
+    <main>
+      <section class="hero grid-column-12 grid-row-2">
+        <div class="hero__text-top">
+          <span class="hero__eyebrow">Pomelo Studio</span>
+          <h1 class="hero__heading">Soft brands, sharp ideas.</h1>
+          <p class="hero__subhead">
+            A small brand and motion studio making identities that feel good to
+            hold, on screen and off.
+          </p>
+        </div>
+        <div class="hero__text-bottom">
+          <span class="hero__year">(Est. 2019)</span>
+
+          <p class="hero__paragraph">
+            Pomelo works with founders, cafés and cultural spaces who want a
+            brand with warmth and nerve. We start from one clear idea, then
+            build the type, color and motion around it until it feels
+            inevitable.
+          </p>
+        </div>
+
+        <figure class="hero__media-top">
+          <img
+            src="../assets/photo-2.jpg"
+            alt="a model posing with her arms over her head"
+            class="hero__image"
+          />
+          <figcaption class="hero__caption">(01) Web Design</figcaption>
+        </figure>
+
+        <figure class="hero__media-bottom">
+          <img
+            src="../assets/photo-3.jpg"
+            alt="a cool girl dressed in streetwear"
+            class="hero__image"
+          />
+          <figcaption class="hero__caption">(02) Brand Identity</figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>

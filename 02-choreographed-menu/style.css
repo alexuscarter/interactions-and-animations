@@ -1,0 +1,222 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --header-height: 4rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  /* height: 100svh; */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.grid-column-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding-inline: var(--space-6);
+}
+.grid-row-2 {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.menu-open .site-header {
+  color: var(--color-canvas);
+}
+
+.menu-open .curtain {
+  transform: translateY(0);
+}
+
+/* //////////////////////////////////////////////// */
+/* Site Header */
+/* //////////////////////////////////////////////// */
+
+.site-header {
+  height: var(--header-height);
+  align-items: center;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 4;
+}
+.site-header__tagline {
+  grid-column: 6 / span 2;
+}
+
+.site-header__menu-btn {
+  grid-column: 12 / span 1;
+  background-color: transparent;
+  border: none;
+  display: flex;
+  gap: var(--space-1);
+  justify-self: end;
+  align-items: center;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-header__menu-btn-dot {
+  height: 0.4em;
+  width: 0.4em;
+  border-radius: var(--radius-pill);
+  background-color: var(--tone-orange-solid);
+}
+
+/* //////////////////////////////////////////////// */
+/* Nav Curtain */
+/* //////////////////////////////////////////////// */
+
+.curtain {
+  padding-top: var(--header-height);
+  padding-inline: var(--space-6);
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+  padding-bottom: var(--space-6);
+  transform: translateY(-100%);
+  transition: transform var(--hero-dur) var(--ease-snap);
+}
+
+.curtain__links {
+  display: flex;
+  flex-direction: column;
+
+  align-self: last baseline;
+  grid-column: 1 / span 8;
+  list-style: none;
+}
+
+.curtain__link {
+  font-size: var(--text-h1);
+  line-height: var(--leading-tight);
+  display: block;
+  overflow: hidden;
+}
+
+.curtain__link-inner {
+  display: block;
+  transform: translateY(105%);
+  transition: transform var(--hero-dur) var(--ease-out);
+}
+.curtain__meta {
+  grid-column: 10 / span 3;
+  display: flex;
+  flex-direction: column;
+  align-self: last baseline;
+  opacity: 0;
+  text-align: right;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.curtain__meta-item {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  transition: color var(--dur-fast) var(--ease-snap);
+}
+
+.curtain__meta-item:hover {
+  color: var(--tone-orange-solid);
+}
+
+.curtain__link.is-visible .curtain__link-inner {
+  transform: translateY(0);
+}
+
+.curtain__meta.is-visible {
+  opacity: 1;
+}
+/* //////////////////////////////////////////////// */
+/* Hero Section */
+/* //////////////////////////////////////////////// */
+
+.hero {
+  height: 100svh;
+  padding-top: var(--header-height);
+  padding-bottom: var(--space-3);
+  /* display: none; */
+}
+
+.hero__eyebrow {
+  text-transform: uppercase;
+}
+
+.hero__text-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  grid-column: 1 / span 5;
+  grid-row: 1 / span 1;
+}
+
+.hero__text-bottom {
+  display: flex;
+  align-items: start;
+  justify-content: end;
+  flex-direction: column;
+  grid-column: 1 / span 5;
+  grid-row: 2;
+}
+
+.hero__heading {
+  font-size: var(--text-h1);
+  line-height: var(--leading-tight);
+}
+
+.hero__subhead {
+  font-weight: var(--weight-medium);
+}
+
+.hero__media-top {
+  grid-column: 7 / span 6;
+  grid-row: 1;
+}
+.hero__media-bottom {
+  grid-column: 7 / span 6;
+  grid-row: 2;
+}
+
+.hero__media-top,
+.hero__media-bottom {
+  position: relative;
+  overflow: hidden;
+  /* height: auto; */
+}
+
+.hero__caption {
+  position: absolute;
+  z-index: 2;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  color: var(--color-canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain__meta-item,
+  .curtain,
+  .curtain__meta,
+  .curtain__link-inner {
+    transition: none;
+  }
+}
