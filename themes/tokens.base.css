@@ -36,6 +36,7 @@
   --dur-fast: 120ms;
   --dur-base: 240ms;
   --dur-slow: 480ms;
+  --hero-dur: 700ms;
   --stagger: 140ms;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
