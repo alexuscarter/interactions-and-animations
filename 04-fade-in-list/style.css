@@ -1,0 +1,85 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  list-style: none;
+}
+
+.projects__title {
+  display: flex;
+  align-items: flex-start;
+  font-size: 5rem;
+  line-height: var(--leading-tight);
+}
+.projects__count {
+  border: var(--border-width) solid var(--color-ink);
+  font-size: var(--text-caption);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.projects__mask {
+  display: block;
+  overflow: hidden;
+}
+.projects__mask > span {
+  display: block;
+  transform: translateY(100%);
+  transition: transform var(--hero-dur) var(--ease-out);
+}
+
+.projects__row.is-visible .projects__mask > span {
+  transform: translateY(0);
+}
+.projects__row.is-visible .projects__count {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: var(--dur-base);
+}
+
+/* 1. give every row a transition on opacity
+      (use var(--dur-fast) and var(--ease-out), like your pill) */
+.projects__row {
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+/* 2. when the list is hovered, set every row's opacity to 0.3 */
+.projects:hover .projects__row {
+  opacity: 0.3;
+}
+
+/* 3. the row being hovered goes back to opacity 1 */
+.projects:hover .projects__row:hover {
+  opacity: 1;
+}
