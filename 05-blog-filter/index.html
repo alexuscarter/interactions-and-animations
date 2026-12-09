@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>05 · filter.exe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <!-- tokens.css is a copy of alexus-creates/tokens.css -->
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="window">
+      <div class="window__titlebar">alexus-creates/blog.html</div>
+
+      <main class="window__body">
+        <header class="hero">
+          <h1 class="hero__title">blog</h1>
+          <p class="hero__subtitle">notes from school, things i'm building, and what i learned</p>
+        </header>
+
+        <!-- 1. the chips: data-tag says which tag each one filters by -->
+        <section class="frame">
+          <h2 class="window__titlebar frame__title">filter.exe</h2>
+          <div class="filter" role="group" aria-label="filter posts by tag">
+            <button type="button" class="chip" data-tag="all" aria-pressed="true">all</button>
+            <button type="button" class="chip" data-tag="html" aria-pressed="false">html</button>
+            <button type="button" class="chip" data-tag="css" aria-pressed="false">css</button>
+            <button type="button" class="chip" data-tag="javascript" aria-pressed="false">javascript</button>
+            <button type="button" class="chip" data-tag="design" aria-pressed="false">design</button>
+            <button type="button" class="chip" data-tag="school-notes" aria-pressed="false">school notes</button>
+          </div>
+        </section>
+
+        <!-- 2. the posts: data-tags lists every tag a post has, split by spaces -->
+        <section class="frame">
+          <h2 class="window__titlebar frame__title">all-posts.txt</h2>
+          <ul class="posts">
+            <li class="post" data-tags="css layout">
+              <time class="post__date" datetime="2026-12-07">Dec 07, 2026</time>
+              <a class="post__title" href="#">how i built a window that scrolls on the inside</a>
+              <span class="post__tags"><span class="tag">css</span><span class="tag">layout</span></span>
+            </li>
+            <li class="post" data-tags="css html">
+              <time class="post__date" datetime="2026-12-07">Dec 07, 2026</time>
+              <a class="post__title" href="#">BEM naming for a tiny hand-coded site</a>
+              <span class="post__tags"><span class="tag">css</span><span class="tag">html</span></span>
+            </li>
+            <li class="post" data-tags="javascript a11y">
+              <time class="post__date" datetime="2026-12-07">Dec 07, 2026</time>
+              <a class="post__title" href="#">a copy button in vanilla JS</a>
+              <span class="post__tags"><span class="tag">javascript</span><span class="tag">a11y</span></span>
+            </li>
+            <li class="post" data-tags="css design">
+              <time class="post__date" datetime="2026-12-01">Dec 01, 2026</time>
+              <a class="post__title" href="#">color tokens with CSS custom properties</a>
+              <span class="post__tags"><span class="tag">css</span><span class="tag">design</span></span>
+            </li>
+            <li class="post" data-tags="javascript design">
+              <time class="post__date" datetime="2026-11-24">Nov 24, 2026</time>
+              <a class="post__title" href="#">a staggered hero with async/await</a>
+              <span class="post__tags"><span class="tag">javascript</span><span class="tag">design</span></span>
+            </li>
+            <li class="post" data-tags="school-notes">
+              <time class="post__date" datetime="2026-11-20">Nov 20, 2026</time>
+              <a class="post__title" href="#">[school notes: post title]</a>
+              <span class="post__tags"><span class="tag">school notes</span></span>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- 3. the status bar: step 3 changes this text -->
+      <p class="status" role="status">showing 6 of 6 posts</p>
+    </div>
+  </body>
+</html>

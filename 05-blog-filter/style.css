@@ -1,0 +1,203 @@
+/* ==========================================================
+   05 · filter.exe
+   Colors, fonts and sizes come from tokens.css.
+   ========================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: var(--space-5);
+  background: linear-gradient(
+    var(--page-sky-1),
+    var(--page-sky-2) 30%,
+    var(--page-sky-3) 62%,
+    var(--page-sky-4)
+  );
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: var(--line-body);
+  color: var(--text);
+}
+
+/* ---------- window ---------- */
+.window {
+  max-width: var(--window-max-width);
+  margin: 0 auto;
+  background: linear-gradient(
+    var(--canvas-sky-1),
+    var(--canvas-sky-2) 26%,
+    var(--canvas-sky-3) 60%,
+    var(--canvas-sky-4)
+  );
+  border: var(--border-thin) outset var(--bevel-light);
+  box-shadow: var(--shadow-outer);
+}
+
+.window__titlebar {
+  padding: var(--titlebar-padding) var(--space-2);
+  background: var(--titlebar);
+  color: var(--titlebar-text);
+  font-family: var(--font-pixel);
+  font-size: var(--size-window-title);
+  font-weight: 500;
+}
+
+.window__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-6);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  text-align: center;
+}
+
+.hero__title {
+  font-family: var(--font-pixel);
+  font-size: var(--size-site-title);
+  font-weight: 700;
+  text-shadow: var(--shadow-title);
+}
+
+.hero__subtitle {
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-md);
+}
+
+/* ---------- frames (the small windows) ---------- */
+.frame {
+  background: var(--window-body);
+  border: var(--border-thin) outset var(--bevel-light);
+  box-shadow: var(--shadow-window);
+}
+
+.frame__title {
+  font-size: var(--size-body);
+  font-weight: 400;
+}
+
+/* ---------- chips ---------- */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.chip {
+  min-height: var(--touch-min);
+  padding: var(--space-1) var(--space-3);
+  background: var(--panel);
+  border: var(--border-thin) solid var(--border);
+  color: var(--text-strong);
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--border);
+  color: var(--link-hover-text);
+}
+
+.chip:focus-visible,
+.post__title:focus-visible {
+  outline: var(--border-thick) dashed var(--border);
+  outline-offset: 2px;
+}
+
+/* ---------- posts ---------- */
+.posts {
+  list-style: none;
+  padding: 0 var(--space-4);
+}
+
+.post {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-thin) dotted var(--border);
+
+  /* the animation: opacity + transform only */
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+/* display: grid above beats the hidden attribute, so this puts it back */
+.post[hidden] {
+  display: none;
+}
+
+/* JS adds this class to hide a post, and removes it to bring it back */
+.post.is-out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.post__date {
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  color: var(--text-strong);
+}
+
+.post__title {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.post__title:hover {
+  background: var(--link-hover-bg);
+  color: var(--link-hover-text);
+}
+
+.post__tags {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.tag {
+  padding: 0 var(--space-1);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text-strong);
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+}
+
+/* ---------- status bar ---------- */
+.status {
+  padding: var(--space-2) var(--space-4);
+  background: var(--chrome);
+  border: var(--border-thin) outset var(--bevel-light);
+  font-family: var(--font-screen);
+  font-size: var(--size-screen-sm);
+  color: var(--text-strong);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 700px) {
+  .window__body {
+    padding: var(--space-4);
+  }
+
+  .post {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post {
+    transition: none;
+  }
+}

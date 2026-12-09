@@ -27,7 +27,7 @@
    "pink". There is no "rose" or "fuchsia" family any more. */
 [data-theme="primary"] {
   color-scheme: light;
-  --font-sans: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Mona Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-sans);
   --weight-semibold: 600; /* headings */
 
