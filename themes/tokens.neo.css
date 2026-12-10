@@ -1,0 +1,55 @@
+/* Theme G: Neo (neobrutalist)
+   Flat bright blocks, thick ink outlines, hard offset shadows (no blur),
+   sticker shapes. Same palette as the Webflow "front-end-daily" site and the
+   Figma file "Front-end Daily · Webflow Neo".
+   Fonts: Space Grotesk (400, 500, 700) + Archivo Black (400) for display.
+   Use: link tokens.base.css, then this file, and set <html data-theme="neo">. */
+[data-theme="neo"] {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Archivo Black", "Space Grotesk", system-ui, sans-serif;
+
+  /* Shared names (every theme sets these) */
+  --color-canvas: #f4f4f0;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f4f4f0;
+  --color-surface-sunk: #e6e6e0;
+  --color-ink: #000000;
+  --color-ink-muted: #4a4a4a;
+  --color-line: #000000;
+  --color-line-strong: #000000;
+
+  --color-accent: #ff90e8;
+  --color-accent-ink: #000000;
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-focus: #000000;
+
+  /* Neo palette */
+  --neo-paper: #f4f4f0;
+  --neo-ink: #000000;
+  --neo-white: #ffffff;
+  --neo-pink: #ff90e8;
+  --neo-yellow: #ffc900;
+  --neo-orange: #ff7051;
+  --neo-purple: #9b7bff;
+  --neo-green: #23a094;
+  --neo-sage: #66c17c; /* the kit reference's green background */
+  --neo-blue: #4d6bfe; /* poster blue: big blocks, starbursts */
+  --neo-sky: #a8c8ff; /* pale blue panels and window bodies */
+  --neo-lime: #c6f432; /* small pops: tags, highlights */
+
+  /* Neo shapes */
+  --radius-card: 4px;
+  --radius-row: 4px;
+  --radius-control: 4px;
+  --radius-pill: 999px;
+  --border-width: 2px;
+  --neo-border: var(--border-width) solid var(--neo-ink);
+
+  /* Hard shadows: offset only, no blur */
+  --neo-shadow-offset: 6px;
+  --neo-shadow: var(--neo-shadow-offset) var(--neo-shadow-offset) 0
+    var(--neo-ink);
+  --neo-shadow-sm: 3px 3px 0 var(--neo-ink);
+  --neo-shadow-none: 0 0 0 var(--neo-ink); /* animates smoothly from the others */
+}
